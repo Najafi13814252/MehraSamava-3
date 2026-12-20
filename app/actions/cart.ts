@@ -13,7 +13,15 @@ export async function addToCart(bookId: string) {
     if (!book) return { ok: false as const, message: "کتاب پیدا نشد." }
 
     if (await hasPurchasedBook(user.id, bookId)) {
-        return { ok: false as const, message: "این کتاب را قبلاً خریده‌اید." }
+        return { ok: false as const, reason: "purchased" as const, message: "این کتاب را قبلاً خریده‌اید." }
+    }
+
+    const existing = await prisma.cartItem.findUnique({
+        where: { userId_bookId: { userId: user.id, bookId } },
+        select: { id: true },
+    })
+    if (existing) {
+        return { ok: false as const, reason: "in-cart" as const, message: "این کتاب از قبل در سبد خرید شماست." }
     }
 
     if (await prisma.cartItem.count({ where: { userId: user.id } }) >= 60) {

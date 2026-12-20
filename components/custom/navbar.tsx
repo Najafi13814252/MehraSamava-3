@@ -2,27 +2,54 @@ import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
 import { getCurrentUser } from "@/lib/auth/session"
-import { buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ShoppingBag03Icon, User } from "@hugeicons/core-free-icons"
+import { ArrowRight02Icon, CustomerSupportIcon, ShoppingBag03Icon } from "@hugeicons/core-free-icons"
 
-export default function Navbar() {
-    return <header className="site-header"><div className="page-shell flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
-        <Link href="/" aria-label="خط صوتی؛ صفحه اصلی" className="flex shrink-0 items-center gap-2"><Image src="/mehra-logo.svg" width={42} height={42} alt="مهرا" loading="eager" /><span className="font-bold text-primary">خط صوتی</span></Link>
-        <Suspense fallback={<Link href="/login" className={buttonVariants({ variant: "outline" })}>ورود | ثبت‌نام</Link>}><AccountLinks /></Suspense>
-    </div></header>
+interface NavbarProps {
+    title?: string
+    link?: string
+}
+
+export default function Navbar({ title, link }: NavbarProps) {
+    return (
+        <header className="site-header">
+            <div className="page-shell flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
+                {(title && link) ? (
+                    <Link href={link ?? "/"} className="flex items-center gap-x-1 font-bold">
+                        <HugeiconsIcon icon={ArrowRight02Icon} className="size-5"/>
+                        {title}
+                    </Link>
+                ) : (
+                    <Link href="/" aria-label="خط صوتی؛ صفحه اصلی" className="flex items-center">
+                        <Image src="/mehra-logo.svg" width={56} height={56} alt="مهرا" loading="eager" />
+                        <span className="font-bold text-sm">خط صوتی سماوا</span>
+                    </Link>
+                )}
+                <Suspense fallback={<Link href="/login">ورود | ثبت‌نام</Link>}>
+                    <AccountLinks />
+                </Suspense>
+            </div>
+        </header >
+    )
+
 }
 
 async function AccountLinks() {
     const user = await getCurrentUser()
-    if (!user) return <Link href="/login" className={buttonVariants({ variant: "outline" })}>ورود | ثبت‌نام</Link>
+    if (!user) return (
+        <Button>
+            <Link href="/login">ورود | ثبت‌نام</Link>
+        </Button>
+    )
+
     return (
         <nav aria-label="حساب کاربری" className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
             <Link href="/cart">
                 <HugeiconsIcon icon={ShoppingBag03Icon} className="size-6 text-foreground-1" />
             </Link>
-            <Link href="/profile" aria-label="حساب کاربری" className="hidden sm:block">
-                <HugeiconsIcon icon={User} className="size-6 text-foreground-1" />
+            <Link href="/profile" aria-label="پشتیبانی" className="hidden sm:block">
+                <HugeiconsIcon icon={CustomerSupportIcon} className="size-6 text-foreground-1" />
             </Link>
             {user.role === "ADMIN" &&
                 <Link className="text-primary" href="/admin-panel">مدیریت</Link>}

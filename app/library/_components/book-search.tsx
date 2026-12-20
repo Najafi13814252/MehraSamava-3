@@ -44,7 +44,7 @@ export default function BookSearch({ initialQuery }: { initialQuery: string }) {
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
                 placeholder="جستجو بر اساس عنوان، نویسنده یا گوینده"
-                className="w-full rounded-lg border border-gray-middle bg-white py-2 pr-10 pl-3 text-sm outline-none focus:border-gray-400"
+                className="w-full rounded-full border border-gray-middle bg-gray-low placeholder:text-foreground-2 placeholder:text-sm py-2 pr-10 pl-3 text-sm outline-none focus:border-gray-400"
             />
         </div>
     )

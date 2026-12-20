@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fa"
       dir="rtl"
-      className={cn("h-full", "antialiased", arad.variable, "font-arad")}
+      className={cn("h-full", "antialiased", arad.variable, "font-arad", arad.variable)}
     >
       <body className="min-h-full flex flex-col"><a href="#main-content" className="skip-link">رفتن به محتوای اصلی</a>{children}</body>
     </html>
