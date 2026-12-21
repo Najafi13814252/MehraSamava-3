@@ -3,7 +3,7 @@ import { getCartItems, getCartCount, isInCart } from '@/data/cart'
 import { getBooks, getBookById, getAudiobook, getBookChapters } from '@/data/book'
 import { getActiveBanners } from '@/data/banner'
 import { hasPurchasedBook } from '@/data/order'
-import { getContestPageData } from '@/data/contest'
+import { getContestPageData, getContestResults } from '@/data/contest'
 import { getUsers, getUserDetail, getProfileData, getMyLibraryBooks, getMyPayments } from '@/data/users'
 import { getPayments, parseStatus } from '@/data/payments'
 import * as dashboard from '@/data/dashboard'
@@ -76,6 +76,15 @@ describe('contest access', () => {
   it('returns an empty state when no contest is currently running', async () => {
     db.contest.findMany.mockResolvedValue([])
     expect(await getContestPageData()).toEqual({ contest: null, entryMode: null, voiceStatus: null })
+  })
+  it('loads the latest contest results with winners in entry order', async () => {
+    db.contest.findFirst.mockResolvedValue({ id: 'contest-1', title: 'مسابقه', winners: [] })
+    expect(await getContestResults()).toMatchObject({ id: 'contest-1' })
+    expect(db.contest.findFirst).toHaveBeenCalledWith(expect.objectContaining({
+      where: { winners: { some: {} } },
+      orderBy: { endsAt: 'desc' },
+      select: expect.objectContaining({ winners: expect.objectContaining({ orderBy: { createdAt: 'asc' } }) }),
+    }))
   })
 })
 describe('profile and user records', () => {

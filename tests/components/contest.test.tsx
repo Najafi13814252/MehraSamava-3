@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
 import { afterEach, expect, it, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import SendQuestions from '@/app/contest/_components/send-questions'
 import ContestTabs from '@/app/contest/_components/contest-tabs'
 import SendVoice from '@/app/contest/_components/send-voice'
+
+const { push } = vi.hoisted(() => ({ push: vi.fn() }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
 afterEach(cleanup)
 const questions = [{ id: 'q1', text: 'پرسش اول', options: ['الف', 'ب', 'ج', 'د'] }]
 it('requires every answer before sending a quiz', async () => {
@@ -19,7 +22,7 @@ it('sends selected indices and replaces the form with confirmation', async () =>
   render(<SendQuestions contestId="contest-1" questions={questions} />)
   await userEvent.click(screen.getByRole('radio', { name: 'ب' }))
   await userEvent.click(screen.getByRole('button', { name: 'ارسال پاسخ‌ها' }))
-  expect(await screen.findByText('پاسخ‌های شما با موفقیت ثبت شد.')).toBeInTheDocument()
+  expect((await screen.findAllByText('پاسخ‌های شما با موفقیت ثبت شد.')).length).toBeGreaterThan(0)
   expect(fetch).toHaveBeenCalledWith('/api/contests/contest-1/quiz', expect.objectContaining({ body: JSON.stringify({ answers: { q1: 1 } }) }))
   expect(screen.queryByRole('button', { name: 'ارسال پاسخ‌ها' })).not.toBeInTheDocument()
 })
@@ -54,6 +57,13 @@ it('uploads a selected voice file and resets the selection on success', async ()
   expect(fetch).toHaveBeenCalledWith('/api/contests/contest-1/voice', expect.objectContaining({ method: 'POST', body: expect.any(FormData) }))
   expect(submit).toBeDisabled()
 })
+it('redirects to the entered page when a quiz was already submitted', async () => {
+  vi.mocked(fetch).mockResolvedValueOnce(Response.json({ message: 'شما قبلاً در این مسابقه شرکت کرده‌اید.' }, { status: 409 }))
+  render(<SendQuestions contestId="contest-1" questions={questions} />)
+  await userEvent.click(screen.getByRole('radio', { name: 'الف' }))
+  await userEvent.click(screen.getByRole('button', { name: 'ارسال پاسخ‌ها' }))
+  await waitFor(() => expect(push).toHaveBeenCalledWith('/contest/entered'))
+})
 it('retains a selected voice file when the server refuses the upload', async () => {
   vi.mocked(fetch).mockResolvedValueOnce(Response.json({ message: 'حجم فایل زیاد است' }, { status: 400 }))
   render(<SendVoice contestId="contest-1" />)
@@ -63,6 +73,13 @@ it('retains a selected voice file when the server refuses the upload', async () 
   expect(screen.getByRole('button', { name: 'ارسال فایل صوتی' })).toBeEnabled()
 })
 
+it('redirects to the entered page when a voice entry was already submitted', async () => {
+  vi.mocked(fetch).mockResolvedValueOnce(Response.json({ message: 'شما قبلاً فایل صوتی ارسال کرده‌اید.' }, { status: 409 }))
+  render(<SendVoice contestId="contest-1" />)
+  await userEvent.upload(screen.getByLabelText('انتخاب فایل صوتی'), new File(['voice'], 'voice.mp3', { type: 'audio/mpeg' }))
+  await userEvent.click(screen.getByRole('button', { name: 'ارسال فایل صوتی' }))
+  await waitFor(() => expect(push).toHaveBeenCalledWith('/contest/entered'))
+})
 it('shows guidance instead of an unusable quiz when no questions are published',()=>{
  render(<SendQuestions contestId="contest-1" questions={[]} />)
  expect(screen.getByRole('heading')).toHaveTextContent('سؤال‌های این دوره هنوز آماده نیستند')

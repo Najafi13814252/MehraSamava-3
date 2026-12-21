@@ -11,6 +11,9 @@ import SiteFooter from '@/components/site-footer'
 import { parseProgress, readProgress, saveProgress } from '@/lib/listening-progress'
 import { safeReturnTo, loginHref } from '@/lib/navigation'
 
+const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }))
+
 afterEach(() => { cleanup(); localStorage.clear() })
 
 it('offers an actionable empty state and an announced loading state', () => {

@@ -25,7 +25,7 @@ it('supports native button props, disabled state and click handling', async () =
 it('adds the selected book then navigates to the cart', async () => {
   vi.mocked(addToCart).mockResolvedValueOnce({ ok: true })
   render(<AddToCartButton bookId="book-1" />)
-  await userEvent.click(screen.getByRole('button', { name: 'افزودن به سبد' }))
+  await userEvent.click(screen.getByRole('button', { name: 'افزودن به سبد خرید' }))
   await waitFor(() => expect(push).toHaveBeenCalledWith('/cart'))
   expect(addToCart).toHaveBeenCalledWith('book-1')
 })
@@ -45,7 +45,7 @@ it('removes the selected book', async () => {
 it.each(['mehra', 'online'])('requires a method and submits %s with no client supplied price', async method => {
   vi.mocked(fetch).mockResolvedValueOnce(Response.json({ message: 'درگاه در دسترس نیست' }, { status: 502 }))
   const user = userEvent.setup()
-  render(<CheckoutForm />)
+  render(<CheckoutForm totalPrice={80000} />)
   const confirm = screen.getByRole('button', { name: 'پرداخت' })
   expect(confirm).toBeDisabled()
   await user.click(screen.getByRole('radio', { name: method === 'mehra' ? /پرداخت با مهراکارت/ : /پرداخت آنلاین/ }))
@@ -61,7 +61,7 @@ it('disables controls while creating a payment then redirects to the gateway', a
   const assign = vi.fn()
   const original = window.location
   const user = userEvent.setup()
-  render(<CheckoutForm />)
+  render(<CheckoutForm totalPrice={80000} />)
   await user.click(screen.getByRole('radio', { name: /پرداخت آنلاین/ }))
   await user.click(screen.getByRole('button', { name: 'پرداخت' }))
   expect(await screen.findByRole('button', { name: 'در حال انتقال...' })).toBeDisabled()
@@ -77,7 +77,7 @@ it('disables controls while creating a payment then redirects to the gateway', a
 it('shows the fallback message when the payment response has no details', async () => {
   vi.mocked(fetch).mockResolvedValueOnce(new Response('<html>error</html>', { status: 500 }))
   const user = userEvent.setup()
-  render(<CheckoutForm />)
+  render(<CheckoutForm totalPrice={80000} />)
   await user.click(screen.getByRole('radio', { name: /پرداخت با مهراکارت/ }))
   await user.click(screen.getByRole('button', { name: 'پرداخت' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('خطا در ایجاد پرداخت')
