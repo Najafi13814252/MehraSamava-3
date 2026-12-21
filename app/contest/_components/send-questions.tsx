@@ -2,9 +2,11 @@
 
 import { useState } from "react"
 
+import ContestSuccessSheet from "@/components/custom/contest-success-sheet"
 import { Button } from "@/components/ui/button"
 import EmptyState from "@/components/feedback/empty-state"
 import { errorMessage } from "@/lib/ui-error"
+import { useRouter } from "next/navigation"
 
 type Question = {
     id: string
@@ -23,6 +25,8 @@ export default function SendQuestions({
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState("")
     const [success, setSuccess] = useState(false)
+    const [sheetOpen, setSheetOpen] = useState(false)
+    const router = useRouter()
 
     function selectAnswer(questionId: string, optionIndex: number) {
         setAnswers((prev) => ({
@@ -67,8 +71,16 @@ export default function SendQuestions({
             }
 
             setSuccess(true)
+            setSheetOpen(true)
         } catch (e) {
-            setError(errorMessage(e, "ارتباط برقرار نشد. پاسخ‌های شما حفظ شده‌اند؛ دوباره تلاش کنید."))
+            const text = errorMessage(e, "ارتباط برقرار نشد. پاسخ‌های شما حفظ شده‌اند؛ دوباره تلاش کنید.")
+
+            if (text.includes("قبلاً")) {
+                router.push("/contest/entered")
+                return
+            }
+
+            setError(text)
         } finally {
             setLoading(false)
         }
@@ -76,28 +88,36 @@ export default function SendQuestions({
 
     if (success) {
         return (
-            <div role="status" className="rounded-lg bg-green-50 border border-green-200 p-5 text-center space-y-2">
-                <p className="font-bold text-green-700">
-                    پاسخ‌های شما با موفقیت ثبت شد.
-                </p>
+            <>
+                <ContestSuccessSheet
+                    open={sheetOpen}
+                    onOpenChange={setSheetOpen}
+                    variant="questions"
+                />
 
-                <p className="text-sm text-green-600">
-                    نتیجه آزمون در سیستم ثبت شده است.
-                </p>
-            </div>
+                <div role="status" className="rounded-lg bg-green-50 border border-green-200 p-5 text-center space-y-2">
+                    <p className="font-bold text-green-700">
+                        پاسخ‌های شما با موفقیت ثبت شد.
+                    </p>
+
+                    <p className="text-sm text-green-600">
+                        نتیجه آزمون در سیستم ثبت شده است.
+                    </p>
+                </div>
+            </>
         )
     }
 
     if (questions.length === 0) return <EmptyState title="سؤال‌های این دوره هنوز آماده نیستند" description="می‌توانید از زبانهٔ ارسال صوت استفاده کنید یا پس از انتشار سؤال‌ها به این بخش برگردید." />
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 mb-40">
             {questions.map((question, index) => (
                 <div
                     key={question.id}
                     className="space-y-3"
                 >
-                    <p className="text-sm font-bold">
+                    <p className="text-sm font-medium">
                         {index + 1}. {question.text}
                     </p>
 
@@ -144,17 +164,20 @@ export default function SendQuestions({
                 </p>
             )}
 
-            <div className="mt-6 w-full">
-                <Button
-                    className="w-full"
-                    type="button"
-                    onClick={submit}
-                    disabled={loading}
-                >
-                    {loading
-                        ? "در حال ثبت پاسخ‌ها..."
-                        : "ارسال پاسخ‌ها"}
-                </Button>
+            <div className="fixed bottom-0 right-0 w-full p-4 bg-white">
+                <div className="flex flex-col items-center gap-y-2">
+                    <span className="text-center text-foreground-2 text-xs">پس از ثبت، امکان تغییر روش شرکت وجود ندارد.</span>
+                    <Button
+                        className="w-full"
+                        type="button"
+                        onClick={submit}
+                        disabled={loading}
+                    >
+                        {loading
+                            ? "در حال ثبت پاسخ‌ها..."
+                            : "ارسال پاسخ‌ها"}
+                    </Button>
+                </div>
             </div>
         </div>
     )

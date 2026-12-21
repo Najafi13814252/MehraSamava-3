@@ -16,6 +16,7 @@ type ContestTabsProps = {
     questions: Question[]
     entryMode: "audio" | "questions" | null
     voiceStatus: "PENDING" | "APPROVED" | "REJECTED" | null
+    deadline?: string
 }
 
 export default function ContestTabs({
@@ -23,6 +24,7 @@ export default function ContestTabs({
     questions,
     entryMode,
     voiceStatus,
+    deadline,
 }: ContestTabsProps) {
     const [activeTab, setActiveTab] = useState<"audio" | "questions">(
         entryMode ?? "audio"
@@ -71,14 +73,30 @@ export default function ContestTabs({
                 </div>
             )}
 
+            <ol className="text-sm space-y-2">
+                {activeTab === "audio" ? (
+                    <>
+                        <li>1. بعد از شنیدن کتاب، برداشت شخصی‌ات را آماده کن.</li>
+                        <li>2. از یک بخش یا ایده‌ای بگو که بیشتر توجهت را جلب کرد.</li>
+                        <li>3. برداشتت را در قالب یک فایل صوتی ۵ دقیقه‌ای ضبط کن.</li>
+                        <li>4. فایل صوتی را از دستگاهت انتخاب کن.</li>
+                        <li>5. بعد از بررسی نام فایل، دکمه ارسال را بزن.</li>
+                        {deadline && <li>6. مهلت شرکت در مسابقه تا تاریخ {deadline} میباشد.</li>}
+                    </>
+                ) : (
+                    <>
+                        <li>1. بعد از شنیدن کتاب به پرسش‌ها پاسخ بده.</li>
+                        <li>2. رای هر سؤال یک گزینه از چهار گزینه انتخاب کن.</li>
+                        <li>3. برای پاسخ‌دادن می‌توانی به فصل‌های کتاب برگردی.</li>
+                        <li>4. پیش از ارسال، همه پاسخ را مرور کن.</li>
+                        <li>5. در پایان، دکمه ارسال پاسخ‌ها را بزن.</li>
+                        {deadline && <li>6. مهلت شرکت در مسابقه تا تاریخ {deadline} میباشد.</li>}
+                    </>
+                )}
+            </ol>
+
             {activeTab === "audio" ? (
                 <div className="space-y-4">
-                    <ol className="text-sm space-y-2">
-                        <li>۱. برداشت خود از کتاب را ضبط کنید.</li>
-                        <li>۲. فایل صوتی را انتخاب کنید.</li>
-                        <li>۳. فایل را برای بررسی ارسال کنید.</li>
-                    </ol>
-
                     {selected && (
                         <p className="text-sm text-foreground-2">
                             {statusText}

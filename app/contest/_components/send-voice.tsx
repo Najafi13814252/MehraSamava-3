@@ -3,10 +3,12 @@
 
 import { useState } from "react"
 
+import ContestSuccessSheet from "@/components/custom/contest-success-sheet"
 import { Button } from "@/components/ui/button"
 import { errorMessage } from "@/lib/ui-error"
 import { Mic01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
+import { useRouter } from "next/navigation"
 
 export default function SendVoice({
     contestId,
@@ -15,8 +17,10 @@ export default function SendVoice({
 }) {
     const [file, setFile] = useState<File | null>(null)
     const [uploading, setUploading] = useState(false)
+    const [sheetOpen, setSheetOpen] = useState(false)
     const [message, setMessage] = useState("")
     const [error, setError] = useState("")
+    const router = useRouter()
 
     async function submit() {
         if (!file) {
@@ -25,7 +29,6 @@ export default function SendVoice({
         }
 
         setError("")
-        setMessage("")
         setUploading(true)
 
         try {
@@ -48,10 +51,18 @@ export default function SendVoice({
                 )
             }
 
-            setMessage(data.message)
+            setMessage(data.message ?? "")
             setFile(null)
+            setSheetOpen(true)
         } catch (e) {
-            setError(errorMessage(e, "ارتباط برقرار نشد. فایل انتخاب‌شده حفظ شده است؛ دوباره تلاش کنید."))
+            const text = errorMessage(e, "ارتباط برقرار نشد. فایل انتخاب‌شده حفظ شده است؛ دوباره تلاش کنید.")
+
+            if (text.includes("قبلاً")) {
+                router.push("/contest/entered")
+                return
+            }
+
+            setError(text)
         } finally {
             setUploading(false)
         }
@@ -83,13 +94,10 @@ export default function SendVoice({
                         e.target.value = ""
 
                         setError("")
-                        setMessage("")
                         setFile(selected)
                     }}
                 />
             </label>
-
-            <p className="text-xs leading-6 text-foreground-2">فرمت MP3، WAV یا M4A؛ حداکثر حجم ۲۰ مگابایت. پس از ثبت، امکان تغییر روش شرکت وجود ندارد.</p>
 
             {file && (
                 <div className="bg-muted rounded-lg p-3 space-y-1">
@@ -110,22 +118,26 @@ export default function SendVoice({
                 </p>
             )}
 
-            {message && (
-                <p role="status" className="text-sm text-green-600">
-                    {message}
-                </p>
-            )}
+            <ContestSuccessSheet
+                open={sheetOpen}
+                onOpenChange={setSheetOpen}
+                variant="audio"
+                message={message}
+            />
 
-            <div className="mt-6 w-full">
-                <Button
-                    className="w-full"
-                    onClick={submit}
-                    disabled={!file || uploading}
-                >
-                    {uploading
-                        ? "در حال ارسال..."
-                        : "ارسال فایل صوتی"}
-                </Button>
+            <div className="fixed bottom-0 right-0 w-full p-4 bg-white">
+                <div className="flex flex-col items-center gap-y-2">
+                    <span className="text-center text-foreground-2 text-xs">پس از ثبت، امکان تغییر روش شرکت وجود ندارد.</span>
+                    <Button
+                        className="w-full"
+                        onClick={submit}
+                        disabled={!file || uploading}
+                    >
+                        {uploading
+                            ? "در حال ارسال..."
+                            : "ارسال فایل صوتی"}
+                    </Button>
+                </div>
             </div>
         </div>
     )

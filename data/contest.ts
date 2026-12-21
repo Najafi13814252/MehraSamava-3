@@ -42,6 +42,42 @@ async function getCachedActiveContests() {
     })
 }
 
+async function getCachedContestResults() {
+    "use cache"
+
+    cacheLife("minutes")
+    cacheTag("contests")
+
+    return prisma.contest.findFirst({
+        where: {
+            winners: {
+                some: {},
+            },
+        },
+        orderBy: {
+            endsAt: "desc",
+        },
+        select: {
+            id: true,
+            title: true,
+            bookId: true,
+            book: { select: { title: true } },
+            winners: {
+                orderBy: { createdAt: "asc" },
+                select: {
+                    id: true,
+                    user: { select: { name: true } },
+                    prize: { select: { title: true } },
+                },
+            },
+        },
+    })
+}
+
+export async function getContestResults() {
+    return getCachedContestResults()
+}
+
 export async function getContestPageData() {
     const contests = await getCachedActiveContests()
 

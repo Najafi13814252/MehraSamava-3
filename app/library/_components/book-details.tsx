@@ -13,7 +13,7 @@ import { loginHref } from "@/lib/navigation"
 import { prisma } from "@/lib/prisma"
 import AddToCartButton from "./add-to-cart-button"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft, BookHeadphonesIcon } from "@hugeicons/core-free-icons"
+import { ArrowLeft, BookHeadphonesIcon, GiftIcon } from "@hugeicons/core-free-icons"
 
 export default async function BookDetails({ params }: { params: Promise<{ bookId: string }> }) {
     await connection()
@@ -57,7 +57,7 @@ export default async function BookDetails({ params }: { params: Promise<{ bookId
         {/* Listen */}
         <section className="space-y-4">
             {isPurchased &&
-                <div className="bg-gray-light rounded-lg p-2 flex items-center justify-between">
+                <Link href={`/library/${bookId}/listen`} className="bg-gray-light rounded-lg p-2 flex items-center justify-between">
                     <div className="flex items-center gap-x-2">
                         <div className="p-1 bg-white w-fit rounded-full">
                             <div className="p-1.5 bg-primary/15 w-fit rounded-full">
@@ -67,7 +67,7 @@ export default async function BookDetails({ params }: { params: Promise<{ bookId
                         <span>گوش دادن به کتاب صوتی</span>
                     </div>
                     <HugeiconsIcon icon={ArrowLeft} className="size-6" />
-                </div>
+                </Link>
             }
         </section>
 
@@ -95,12 +95,18 @@ export default async function BookDetails({ params }: { params: Promise<{ bookId
                 </div>
             </section>
         }
-        {(contest && isPurchased) &&
-            <section className="rounded-2xl bg-primary/5 p-6">
-                <p className="eyebrow">پس از شنیدن کتاب</p>
-                <h2 className="mt-2 text-lg font-bold">{contest.title}</h2>
-                <p className="my-3 text-sm leading-7">مهلت شرکت تا {contest.endsAt.toLocaleDateString("fa-IR", { timeZone: "Asia/Tehran" })}. شرایط خرید و روش‌های شرکت را پیش از ثبت بخوانید.</p>
-                <Link href="/contest" className={buttonVariants({ variant: "outline" })}>دیدن شرایط مسابقه</Link>
+        {(contest) &&
+            <section className="rounded-lg bg-primary/5 p-3">
+                <div className="flex items-center gap-x-2">
+                    <div className="w-fit rounded-full p-2 shadow-inner bg-linear-to-b from-[#F9D5D9] to-[#FFF0F1]">
+                        <HugeiconsIcon icon={GiftIcon} className="size-7 text-primary" />
+                    </div>
+                    <h2 className="font-bold">{contest.title}</h2>
+                </div>
+                <p className="my-3 text-sm leading-7 text-foreground-2">مهلت شرکت تا {contest.endsAt.toLocaleDateString("fa-IR", { timeZone: "Asia/Tehran" })}.بعد از شنیدن، برداشتت رو بفرست یا به سؤالهای چهارگزینه‌ای جواب بده.</p>
+                <Button>
+                    <Link href="/contest">دیدن شرایط مسابقه</Link>
+                </Button>
             </section>}
     </article>
 }

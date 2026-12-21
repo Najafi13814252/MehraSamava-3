@@ -1,13 +1,13 @@
 "use client"
 
 import { cn } from "@/lib/cn"
-import { Book02Icon, BookOpen02Icon, User02Icon } from "@hugeicons/core-free-icons"
+import { AudioBook02Icon, BookOpen02Icon, User02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 const navigation = [
-    { id: 1, icon: Book02Icon, title: "کتاب‌ها", link: "/library" },
+    { id: 1, icon: AudioBook02Icon, title: "کتاب‌های صوتی", link: "/library" },
     { id: 2, icon: BookOpen02Icon, title: "کتابخانه من", link: "/profile/my-library" },
     { id: 3, icon: User02Icon, title: "حساب کاربری", link: "/profile" }
 ]
