@@ -6,7 +6,6 @@ import { Suspense } from "react"
 import PageLoading from "@/components/feedback/page-loading"
 import Banners from "./_components/banners"
 import Faqs from "./_components/faqs"
-import HowItWorks from "./_components/how-it-works"
 
 function HomeContent() {
     // const user = await getCurrentUser()
@@ -24,10 +23,6 @@ function HomeContent() {
             } */}
             <Suspense>
                 <Banners />
-            </Suspense>
-
-            <Suspense>
-                <HowItWorks />
             </Suspense>
 
             <Suspense>

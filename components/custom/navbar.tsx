@@ -15,8 +15,8 @@ export default function Navbar({ title, link }: NavbarProps) {
     return (
         <header className="site-header">
             <div className="page-shell flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
-                {(title && link) ? (
-                    <Link href={link ?? "/"} className="flex items-center gap-x-1 font-bold">
+                {(title || link) ? (
+                    <Link href={link ?? "/library"} className="flex items-center gap-x-1 font-bold">
                         <HugeiconsIcon icon={ArrowRight02Icon} className="size-5"/>
                         {title}
                     </Link>

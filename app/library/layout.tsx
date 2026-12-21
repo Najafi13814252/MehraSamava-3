@@ -5,7 +5,7 @@ import { ReactNode } from "react"
 export default function PublicLayout({ children }: { children: ReactNode }) {
     return (
         <div className="flex flex-col">
-            <Navbar title="کتاب‌های صوتی" link="/" />
+            <Navbar title="کتاب‌های صوتی" />
             <main id="main-content" className="page-shell flex-1 pt-4 pb-12">{children}</main>
             <Menu />
         </div>

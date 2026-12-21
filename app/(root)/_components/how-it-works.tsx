@@ -21,7 +21,7 @@ export default function HowItWorks() {
                     >
                         <path
                             d="M 10 100 C 80 0, 220 0, 290 100"
-                            stroke="#BDBDBD"
+                            stroke="#767676"
                             strokeWidth="1"
                             strokeDasharray="25 25"
                             strokeLinecap="round"
@@ -41,7 +41,7 @@ export default function HowItWorks() {
                     >
                         <path
                             d="M 10 100 C 80 0, 220 0, 290 100"
-                            stroke="#BDBDBD"
+                            stroke="#767676"
                             strokeWidth="1"
                             strokeDasharray="25 25"
                             strokeLinecap="round"

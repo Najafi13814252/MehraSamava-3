@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/cn"
 import { errorMessage } from "@/lib/ui-error"
 
@@ -15,19 +15,23 @@ const methods: {
     title: string
     description: string
 }[] = [
-    {
-        id: "mehra",
-        title: "پرداخت با مهراکارت",
-        description: "پرداخت آسان با مهرا",
-    },
-    {
-        id: "online",
-        title: "پرداخت آنلاین",
-        description: "خرید از طریق کارت‌های بانکی",
-    },
-]
+        {
+            id: "mehra",
+            title: "پرداخت با مهراکارت",
+            description: "پرداخت آسان با مهرا",
+        },
+        {
+            id: "online",
+            title: "پرداخت آنلاین",
+            description: "خرید از طریق کارت‌های بانکی",
+        },
+    ]
 
-function CheckoutForm() {
+    interface CheckoutFormProps {
+        totalPrice: number
+    }
+
+function CheckoutForm({totalPrice}: CheckoutFormProps) {
     const [method, setMethod] = useState<Method | null>(null)
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState("")
@@ -67,7 +71,7 @@ function CheckoutForm() {
     return (
         <>
             <section className="space-y-3">
-                <h2 className="text-lg font-bold">روش پرداخت</h2>
+                <h2 className="font-bold">روش پرداخت</h2>
 
                 {methods.map((item) => (
                     <label
@@ -125,27 +129,35 @@ function CheckoutForm() {
                 )}
             </section>
 
-            <div className="transaction-actions">
-                <Button
+            <section className="fixed right-0 bottom-0 p-4 w-full space-y-4 border-t border-t-gray-middle">
+                <div className="flex items-center justify-between">
+                    <span className="text-sm text-foreground-2">قابل پرداخت</span>
+                    <span className="font-bold">{totalPrice.toLocaleString('fa-ir')} تومان</span>
+                </div>
+                <div className="w-full flex items-center gap-x-2 justify-center">
+                    <Button
                     onClick={handleConfirm}
                     disabled={!method || loading}
-                    className="flex-1 py-3 disabled:opacity-50"
+                    className="flex-1 py-3 w-1/2 disabled:opacity-50"
                 >
                     {loading ? "در حال انتقال..." : "پرداخت"}
                 </Button>
 
-                <Link
-                    href="/cart"
-                    aria-disabled={loading}
-                    className={cn(
-                        buttonVariants({ variant: "outline" }),
-                        "flex-1 py-3 text-center",
-                        loading && "pointer-events-none opacity-50"
-                    )}
-                >
-                    بازگشت به سبد
-                </Link>
-            </div>
+                <Button variant="outline" className="w-1/2">
+                    <Link
+                        href="/cart"
+                        aria-disabled={loading}
+                        className={cn(
+
+                            "flex-1 py-3 text-center",
+                            loading && "pointer-events-none opacity-50"
+                        )}
+                    >
+                        بازگشت به سبد
+                    </Link>
+                </Button>
+                </div>
+            </section>
         </>
     )
 }

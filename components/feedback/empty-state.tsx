@@ -5,7 +5,7 @@ export default function EmptyState({ title, description, href, action }: {
     title: string; description: string; href?: string; action?: string
 }) {
     return (
-        <section className="empty-state">
+        <section className="empty-state mt-4">
             <p className="eyebrow">هنوز چیزی اینجا نیست</p>
             <h2 className="text-lg font-bold">{title}</h2>
             <p className="mx-auto max-w-md text-sm leading-7 text-foreground-2">{description}</p>

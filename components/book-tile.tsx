@@ -8,13 +8,12 @@ import { getFinalPrice } from "@/lib/payment/pricing"
 import { formatDuration } from "@/lib/audio"
 import { addToCart } from "@/app/actions/cart"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Circle, Clock, ShoppingBagAddIcon } from "@hugeicons/core-free-icons"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { AlertCircleIcon, CheckCircle, Circle, Clock, ShoppingBagAddIcon } from "@hugeicons/core-free-icons"
+import { Button } from "@/components/ui/button"
 import {
     Sheet,
     SheetClose,
     SheetContent,
-    SheetDescription,
     SheetFooter,
     SheetHeader,
     SheetTitle,
@@ -75,7 +74,7 @@ export default function BookTile({ book }: { book: CatalogBook }) {
                 </div>
             </Link>
 
-            <div className="p-1 pt-3">
+            <div>
                 <div className="flex items-center justify-between gap-2 border-t border-gray-light pt-3">
                     <button
                         type="button"
@@ -91,7 +90,7 @@ export default function BookTile({ book }: { book: CatalogBook }) {
                         <div className="flex flex-col items-start">
                             <div className="flex items-center gap-x-2">
                                 <span className="line-through text-foreground-2">{book.price.toLocaleString('fa-ir')}</span>
-                                <span className="bg-primary text-white text-xs py-0.5 px-1.5 rounded">% {book.discount.toLocaleString("fa-ir")}</span>
+                                <span className="bg-primary text-white text-xs py-0.5 px-1.5 rounded">{book.discount.toLocaleString("fa-ir")}%</span>
                             </div>
                             <span className="text-lg font-bold">{getFinalPrice(book).toLocaleString("fa-IR")} تومان</span>
                         </div>
@@ -112,33 +111,25 @@ export default function BookTile({ book }: { book: CatalogBook }) {
                     {sheet === "added" && (
                         <>
                             <SheetHeader>
-                                <SheetTitle>به سبد خرید اضافه شد</SheetTitle>
-                                <SheetDescription>«{book.title}» با موفقیت به سبد خرید شما اضافه شد.</SheetDescription>
+                                <SheetTitle>سبد خرید</SheetTitle>
                             </SheetHeader>
+                            <div className="flex flex-col items-center justify-center gap-y-5 px-4">
+                                <div className="p-4 w-fit rounded-full bg-green-500/15">
+                                    <HugeiconsIcon icon={CheckCircle} className=" size-8 fill-green-500 text-white" />
+                                </div>
+                                <p className="font-bold text-lg text-center">«{book.title}» با موفقیت به سبد خرید شما اضافه شد.</p>
+                            </div>
                             <SheetFooter>
-                                <Link href="/cart" className={buttonVariants()}>
-                                    مشاهده سبد خرید
-                                </Link>
-                                <SheetClose render={<Button variant="outline" />}>
-                                    ادامه خرید
-                                </SheetClose>
-                            </SheetFooter>
-                        </>
-                    )}
-
-                    {sheet === "purchased" && (
-                        <>
-                            <SheetHeader>
-                                <SheetTitle>این کتاب را قبلاً خریده‌اید</SheetTitle>
-                                <SheetDescription>«{book.title}» قبلاً خریداری شده و در کتابخانه شما قرار دارد.</SheetDescription>
-                            </SheetHeader>
-                            <SheetFooter>
-                                <Link href="/profile/my-library" className={buttonVariants()}>
-                                    رفتن به کتابخانه من
-                                </Link>
-                                <SheetClose render={<Button variant="outline" />}>
-                                    بستن
-                                </SheetClose>
+                                <div className="flex w-full gap-2 justify-center">
+                                    <Button className="w-1/2">
+                                        <Link href="/cart">
+                                            مشاهده سبد خرید
+                                        </Link>
+                                    </Button>
+                                    <SheetClose className="w-1/2" render={<Button variant="outline" />}>
+                                        ادامه خرید
+                                    </SheetClose>
+                                </div>
                             </SheetFooter>
                         </>
                     )}
@@ -146,16 +137,51 @@ export default function BookTile({ book }: { book: CatalogBook }) {
                     {sheet === "in-cart" && (
                         <>
                             <SheetHeader>
-                                <SheetTitle>این کتاب در سبد خرید است</SheetTitle>
-                                <SheetDescription>«{book.title}» از قبل در سبد خرید شما قرار دارد.</SheetDescription>
+                                <SheetTitle>سبد خرید</SheetTitle>
                             </SheetHeader>
+                            <div className="flex flex-col items-center justify-center gap-y-5 px-4">
+                                <div className="p-4 w-fit rounded-full bg-yellow-400/15">
+                                    <HugeiconsIcon icon={AlertCircleIcon} className=" size-8 fill-yellow-400 text-white" />
+                                </div>
+                                <p className="font-bold text-lg text-center">«{book.title}» در سبد خرید شما موجود میباشد.</p>
+                            </div>
                             <SheetFooter>
-                                <Link href="/cart" className={buttonVariants()}>
-                                    مشاهده سبد خرید
-                                </Link>
-                                <SheetClose render={<Button variant="outline" />}>
-                                    بستن
-                                </SheetClose>
+                                <div className="flex w-full gap-2 justify-center">
+                                    <Button className="w-1/2">
+                                        <Link href="/cart">
+                                            مشاهده سبد خرید
+                                        </Link>
+                                    </Button>
+                                    <SheetClose className="w-1/2" render={<Button variant="outline" />}>
+                                        بستن
+                                    </SheetClose>
+                                </div>
+                            </SheetFooter>
+                        </>
+                    )}
+
+                    {sheet === "purchased" && (
+                        <>
+                            <SheetHeader>
+                                <SheetTitle>سبد خرید</SheetTitle>
+                            </SheetHeader>
+                            <div className="flex flex-col items-center justify-center gap-y-5 px-4">
+                                <div className="p-4 w-fit rounded-full bg-yellow-400/15">
+                                    <HugeiconsIcon icon={AlertCircleIcon} className=" size-8 fill-yellow-400 text-white" />
+                                </div>
+                                <p className="font-bold text-lg text-center">«{book.title}» قبلا خریداری شده است.</p>
+                            </div>
+                            <SheetFooter>
+                                <div className="flex w-full gap-2 justify-center">
+                                    <Button className="w-1/2">
+                                        <Link href="/profile/my-library">
+                                            مشاهده کتابخانه من
+                                        </Link>
+                                    </Button>
+                                    <SheetClose className="w-1/2" render={<Button variant="outline" />}>
+                                        بستن
+                                    </SheetClose>
+                                </div>
                             </SheetFooter>
                         </>
                     )}

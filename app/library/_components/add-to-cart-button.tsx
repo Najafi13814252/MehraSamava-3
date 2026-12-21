@@ -33,7 +33,7 @@ export default function AddToCartButton({ bookId }: { bookId: string }) {
     return (
         <div className="flex flex-col items-end gap-y-1">
             <Button size="lg" onClick={handleClick} disabled={pending}>
-                {pending ? "در حال افزودن..." : "افزودن به سبد"}
+                {pending ? "در حال افزودن..." : "افزودن به سبد خرید"}
             </Button>
 
             {error && (

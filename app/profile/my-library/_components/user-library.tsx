@@ -1,7 +1,8 @@
 
 import { getMyLibraryBooks } from "@/data/users";
+import { formatDuration } from "@/lib/audio";
 import {
-    ArrowRight02Icon,
+    Clock,
     HeadphonesIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -16,16 +17,7 @@ export default async function UserLibrary() {
     if (!books) {
         return (
             <section className="py-6">
-                <Link
-                    href="/profile"
-                    className="flex items-center gap-2"
-                >
-                    <HugeiconsIcon
-                        icon={ArrowRight02Icon}
-                        className="size-5"
-                    />
-                    <h1 className="font-bold">کتابخانه من</h1>
-                </Link>
+                <h1 className="font-bold">کتاب‌های خریداری شده</h1>
 
                 <p className="py-10 text-center text-sm text-gray-500">
                     برای مشاهده کتابخانه ابتدا وارد حساب کاربری شوید.
@@ -36,23 +28,10 @@ export default async function UserLibrary() {
     }
 
     return (
-        <section className="pb-10">
+        <section className="space-y-4">
             {/* Header */}
-            <div className="flex items-center gap-2 py-5">
-                <Link href="/profile">
-                    <HugeiconsIcon
-                        icon={ArrowRight02Icon}
-                        className="size-5"
-                    />
-                </Link>
-
-                <h1 className="font-bold">کتابخانه من</h1>
-            </div>
-
-            <div className="mb-5 flex items-center justify-between">
-                <p className="text-sm text-gray-500">
-                    کتاب‌های خریداری‌شده شما
-                </p>
+            <div className="flex items-center justify-between">
+                <h1 className="font-bold">کتاب‌های خریداری شده</h1>
 
                 <span className="text-xs text-gray-500">
                     {numberFormatter.format(books.length)} کتاب
@@ -82,14 +61,14 @@ export default async function UserLibrary() {
                     </Link>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 gap-5 min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-1 divide-y divide-gray-light min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                     {books.map((book) => (
                         <Link
                             key={book.id}
                             href={`/library/${book.id}/listen`}
-                            className="rounded-xl border border-gray-light p-2 transition-colors hover:border-primary"
+                            className="flex items-center gap-x-2 py-5"
                         >
-                            <div className="relative aspect-3/3.5 overflow-hidden rounded-lg">
+                            <div className="relative w-20 aspect-3/3.5 overflow-hidden rounded-lg">
                                 <Image
                                     src={book.imageUrl}
                                     alt={book.title}
@@ -104,16 +83,9 @@ export default async function UserLibrary() {
                                     {book.title}
                                 </p>
 
-                                <p className="line-clamp-1 text-xs text-gray-500">
-                                    {book.author}
-                                </p>
-
-                                <div className="flex items-center gap-1 text-xs text-primary">
-                                    <HugeiconsIcon
-                                        icon={HeadphonesIcon}
-                                        className="size-4"
-                                    />
-                                    <span>گوش دادن به کتاب</span>
+                                <div className="text-sm text-foreground-2 flex items-center gap-x-1">
+                                    <HugeiconsIcon icon={Clock} className="size-3.5"/>
+                                    <span>{formatDuration(book.durationSec)}</span>
                                 </div>
                             </div>
                         </Link>
