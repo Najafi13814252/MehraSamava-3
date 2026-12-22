@@ -1,10 +1,10 @@
 import { logoutAction } from "@/app/actions/profile";
 import { getProfileData } from "@/data/users";
 import {
-    ArrowLeft02Icon,
     ArrowRight02Icon,
     Circle,
     GiftIcon,
+    HistoryIcon,
     Logout,
 } from "@hugeicons/core-free-icons";
 
@@ -98,19 +98,11 @@ async function UserProfile() {
             <div className="py-4">
                 <Link
                     href="/profile/payments"
-                    className="flex items-center justify-between rounded-xl border border-gray-light p-4 transition-colors hover:border-primary"
                 >
-                    <div className="space-y-1">
-                        <p className="font-bold">تاریخچه پرداخت‌ها</p>
-                        <p className="text-xs text-gray-500">
-                            مشاهده جزئیات تراکنش‌ها و پرداخت‌های شما
-                        </p>
+                    <div className="flex items-center gap-x-2">
+                        <HugeiconsIcon icon={HistoryIcon} className="size-5"/>
+                        <p>تاریخچه پرداخت‌ها</p>
                     </div>
-
-                    <HugeiconsIcon
-                        icon={ArrowLeft02Icon}
-                        className="size-5"
-                    />
                 </Link>
             </div>
 

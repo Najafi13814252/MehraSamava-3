@@ -212,7 +212,7 @@ function LoginPage() {
                         : handleVerifyOtp
             }
             aria-busy={loading}
-            className="mx-auto my-8 flex w-full max-w-md flex-col items-center gap-y-5 rounded-2xl border border-gray-middle bg-white p-6 sm:my-14 sm:p-8"
+            className="mx-auto my-4 flex w-full max-w-md flex-col items-center gap-y-5 bg-white sm:my-14 sm:p-8"
         >
             <Image
                 src="/mehra-logo.svg"
@@ -297,7 +297,7 @@ function LoginPage() {
                             htmlFor="name"
                             className="text-xs text-foreground-1"
                         >
-                            نام
+                            نام و نام‌خانوادگی
                         </label>
 
                         <input
