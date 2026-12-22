@@ -12,6 +12,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # npm prebuild generates Prisma and runs lint, type checks and tests.
+RUN npx prisma generate
 RUN npm run build
 
 FROM base AS migrator-deps
