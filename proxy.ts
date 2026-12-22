@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
     const isLoggedIn = Boolean(token && await getUserForSessionToken(token))
 
     // کاربر واردشده نیازی به صفحه اصلی و لاگین ندارد
-    if (isLoggedIn && pathname === "/login") {
+    if (isLoggedIn && pathname === "/") {
         return NextResponse.redirect(new URL(safeReturnTo(request.nextUrl.searchParams.get("next")), request.url))
     }
 
