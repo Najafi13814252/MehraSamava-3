@@ -14,7 +14,7 @@ export async function getHowItWorksSteps() {
 }
 
 export async function getFaqs() {
-    "use chache"
+    "use cache"
     return prisma.faq.findMany({
         orderBy: [{ position: "asc" }, { createdAt: "asc" }],
         select: {
