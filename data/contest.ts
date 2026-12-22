@@ -4,6 +4,7 @@ import { cacheLife, cacheTag, io } from "next/cache"
 
 import { prisma } from "@/lib/prisma"
 import { getCurrentUser } from "@/lib/auth/session"
+import { connection } from "next/server"
 
 async function getCachedActiveContests() {
     "use cache"
@@ -79,6 +80,7 @@ export async function getContestResults() {
 }
 
 export async function getContestPageData() {
+    await connection()
     const contests = await getCachedActiveContests()
 
     // زمان جاری باید در زمان درخواست محاسبه شود.
