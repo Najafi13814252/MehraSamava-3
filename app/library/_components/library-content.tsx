@@ -18,7 +18,7 @@ export default async function LibraryContent({
         getLibraryBooks({ q, category, page: 1 }),
     ])
 
-    const visibleCategories = categories.filter((c) => c.count > 1)
+    const visibleCategories = categories.filter((c) => c.count >= 1)
 
     return (
         <div className="space-y-6">
