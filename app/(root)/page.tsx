@@ -6,6 +6,7 @@ import { Suspense } from "react"
 import PageLoading from "@/components/feedback/page-loading"
 import Banners from "./_components/banners"
 import Faqs from "./_components/faqs"
+import { connection } from "next/server"
 
 function HomeContent() {
     // const user = await getCurrentUser()
@@ -33,7 +34,8 @@ function HomeContent() {
 
 }
 
-export default function Home() {
+export default async function Home() {
+    await connection()
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", "@type": "WebSite", name: "خط صوتی", alternateName: "باشگاه کتاب صوتی مترو", url: siteUrl(), inLanguage: "fa-IR" }) }} />
