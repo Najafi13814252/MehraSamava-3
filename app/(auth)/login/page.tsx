@@ -191,32 +191,45 @@ function LoginPage() {
     // پر کردن خودکار کد از پیامک (WebOTP)
     useEffect(() => {
         if (step !== "verify") return;
-        if (typeof window === "undefined") return;
 
-        const credentials = navigator.credentials as
-            | (CredentialsContainer & { get(options?: unknown): Promise<unknown> })
-            | undefined;
-        const hasOtpCredential = "OTPCredential" in window;
-        if (!hasOtpCredential || !credentials?.get) return;
+        if (!("OTPCredential" in window)) {
+            console.log("WebOTP is not supported");
+            return;
+        }
 
         const controller = new AbortController();
-        credentials
-            .get({
-                otp: { transport: ["sms"] },
-                signal: controller.signal,
-            })
-            .then((credential) => {
-                const value = (credential as { code?: string } | null)?.code;
-                if (typeof value !== "string") return;
-                const digits = normalizeDigits(value).replace(/\D/g, "").slice(0, 6);
+
+        const getOtp = async () => {
+            try {
+                const credential = await navigator.credentials.get({
+                    otp: { transport: ["sms"] },
+                    signal: controller.signal,
+                } as CredentialRequestOptions & {
+                    otp: { transport: ["sms"] };
+                });
+
+                const otp = credential as (Credential & {
+                    code: string;
+                }) | null;
+
+                if (!otp?.code) return;
+
+                const digits = normalizeDigits(otp.code)
+                    .replace(/\D/g, "")
+                    .slice(0, 6);
+
                 if (digits.length === 6) {
                     setCode(digits);
                     setError("");
                 }
-            })
-            .catch(() => {
-                // کاربر یا مرورگر درخواست را لغو کرد.
-            });
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    console.error("WebOTP error:", error);
+                }
+            }
+        };
+
+        getOtp();
 
         return () => controller.abort();
     }, [step]);
@@ -421,7 +434,6 @@ function LoginPage() {
                             placeholder="------"
                             className="bg-gray-100 border border-gray-200 rounded py-2 px-3 text-center tracking-[0.5em] outline-none focus:border-gray-400"
                             disabled={loading}
-                            autoFocus
                         />
                     </div>
 
