@@ -188,6 +188,39 @@ function LoginPage() {
         }
     };
 
+    // پر کردن خودکار کد از پیامک (WebOTP)
+    useEffect(() => {
+        if (step !== "verify") return;
+        if (typeof window === "undefined") return;
+
+        const credentials = navigator.credentials as
+            | (CredentialsContainer & { get(options?: unknown): Promise<unknown> })
+            | undefined;
+        const hasOtpCredential = "OTPCredential" in window;
+        if (!hasOtpCredential || !credentials?.get) return;
+
+        const controller = new AbortController();
+        credentials
+            .get({
+                otp: { transport: ["sms"] },
+                signal: controller.signal,
+            })
+            .then((credential) => {
+                const value = (credential as { code?: string } | null)?.code;
+                if (typeof value !== "string") return;
+                const digits = normalizeDigits(value).replace(/\D/g, "").slice(0, 6);
+                if (digits.length === 6) {
+                    setCode(digits);
+                    setError("");
+                }
+            })
+            .catch(() => {
+                // کاربر یا مرورگر درخواست را لغو کرد.
+            });
+
+        return () => controller.abort();
+    }, [step]);
+
     // بازگشت به مرحله قبل
     const handleBack = () => {
         if (loading) return;
@@ -376,6 +409,15 @@ function LoginPage() {
                                         .slice(0, 6)
                                 )
                             }
+                            onPaste={(e) => {
+                                const pasted = e.clipboardData.getData("text");
+                                const match = normalizeDigits(pasted).match(/\d{6}/);
+                                if (match) {
+                                    e.preventDefault();
+                                    setCode(match[0]);
+                                    setError("");
+                                }
+                            }}
                             placeholder="------"
                             className="bg-gray-100 border border-gray-200 rounded py-2 px-3 text-center tracking-[0.5em] outline-none focus:border-gray-400"
                             disabled={loading}
