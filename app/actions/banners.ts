@@ -39,6 +39,7 @@ export async function createBanner(input: unknown) {
     })
 
     revalidatePath("/admin-panel/banners")
+    revalidatePath("/")
     return { ok: true as const }
 }
 
@@ -46,6 +47,7 @@ export async function toggleBanner(id: string, isActive: boolean) {
     await requireAdmin()
     await prisma.banner.update({ where: { id }, data: { isActive } })
     revalidatePath("/admin-panel/banners")
+    revalidatePath("/")
 }
 
 export async function deleteBanner(id: string) {
@@ -53,4 +55,5 @@ export async function deleteBanner(id: string) {
     const banner = await prisma.banner.delete({ where: { id } })
     await deleteUploads([banner.imageKey])
     revalidatePath("/admin-panel/banners")
+    revalidatePath("/")
 }

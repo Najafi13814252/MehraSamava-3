@@ -42,7 +42,7 @@ export async function sendOtpSms({
 
                 parameters: [
                     {
-                        name: "OTP",
+                        name: "CODE",
                         value: code,
                     },
                 ],
