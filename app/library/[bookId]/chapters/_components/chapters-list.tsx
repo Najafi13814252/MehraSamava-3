@@ -35,18 +35,18 @@ async function ChaptersList({
     const backHref = `/library/${bookId}/listen${currentId ? `?chapter=${currentId}` : ""}`
 
     return (
-        <section className="mx-auto w-full max-w-3xl rounded-2xl border border-gray-middle bg-white">
+        <section className="mx-auto w-full max-w-3xl">
             {/* Header */}
             <a
                 href={backHref}
-                className="flex items-center gap-x-2 border-b border-gray-middle p-3 text-sm font-medium"
+                className="flex items-center gap-x-2 py-3 text-sm font-medium"
             >
                 <HugeiconsIcon icon={ArrowRight02Icon} className="size-5" />
                 فهرست {book.title}
             </a>
 
             {/* Book info */}
-            <div className="flex items-center gap-x-4 border-b border-gray-light p-4">
+            <div className="flex items-center gap-x-4 border-b border-gray-light py-4">
                 <div className="relative aspect-3/4 w-24 shrink-0">
                     <Image src={book.imageUrl} alt={book.title} fill className="rounded-md object-cover" />
                 </div>
@@ -66,7 +66,7 @@ async function ChaptersList({
             {chapters.length === 0 ? (
                 <EmptyState title="هنوز فصلی برای پخش آماده نیست" description="پس از انتشار، فصل‌ها در این فهرست نمایش داده می‌شوند." href={`/library/${bookId}`} action="بازگشت به معرفی کتاب" />
             ) : (
-                <ol className="divide-y divide-gray-light px-4">
+                <ol className="divide-y divide-gray-light">
                     {chapters.map((chapter, i) => {
                         const active = chapter.id === currentId
 

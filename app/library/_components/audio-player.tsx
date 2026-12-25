@@ -29,7 +29,7 @@ export function AudioPlayer({
     const [waiting, setWaiting] = useState(true);
     const [attempt, setAttempt] = useState(0);
     return (
-        <div className="w-full max-w-xl space-y-3 rounded-2xl border border-gray-middle p-4">
+        <div className="w-full mx-auto">
         {waiting && !failed && <p role="status" className="text-center text-sm text-foreground-2">در حال آماده‌سازی صوت…</p>}
         {failed && <div role="alert" className="space-y-3 text-center text-sm"><p>فایل صوتی پخش نشد. اتصال اینترنت را بررسی کنید.</p><Button onClick={() => { setFailed(false); setWaiting(true); restored.current = false; setAttempt(a => a + 1) }}>تلاش دوباره برای پخش</Button></div>}
         <MediaPlayer
